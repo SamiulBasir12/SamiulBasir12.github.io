@@ -119,12 +119,38 @@ footer a{color:#e8e8e8;text-decoration:none}
 footer a:hover{color:var(--c);text-decoration:underline;text-underline-offset:4px}
 .f-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1rem;margin-top:3rem;padding-top:1.4rem;border-top:1px solid #2c2c2c;color:#9aa3ab}
 @media(max-width:46rem){.f-top{grid-template-columns:1fr 1fr}.f-brand{grid-column:1/-1}}
+
+html{scroll-padding-top:4rem}
+.strip{background:var(--k);color:var(--c);padding:1.2rem 0;font-weight:500}
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:3.5rem;align-items:center}
+.about-fig{margin:0;position:relative;padding:0 1.2rem 1.2rem 0}
+.about-fig::before{content:"";position:absolute;inset:1.2rem 0 0 1.2rem;background:var(--c);border-radius:1.2rem}
+.about-fig img{position:relative;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:1.2rem}
+@media(max-width:46rem){.about-grid{grid-template-columns:1fr;gap:2.5rem}.about-fig{max-width:22rem}}
+.navfix{position:fixed;inset:0 0 auto;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid #e3e3e3;transform:translateY(-101%);transition:transform .35s ease}
+.navfix.show{transform:none}
+.nf{display:flex;justify-content:space-between;align-items:center;padding-top:.85rem;padding-bottom:.85rem}
+.nf-brand{font-weight:700;text-decoration:none}
+.nf-links{display:flex;gap:1.5rem}
+.nf-links a{text-decoration:none;font-weight:500;font-size:.95rem}
+.nf-links a:hover{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:46rem){.nf{justify-content:center}.nf-brand{display:none}.nf-links{gap:1rem}.nf-links a{font-size:.88rem}}
+.cols>div{transition:border-color .25s}
+.cols>div:hover{border-top-color:var(--c)}
+.edu .r{transition:padding-left .25s,background .25s}
+.edu .r:hover{padding-left:1rem;background:#eef7fc}
+.facts .cell strong{transition:color .2s}
+.facts .cell:hover strong{color:var(--c)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.navfix{transition:none}}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "সামিউল বাসির কে?", "acceptedAnswer": {"@type": "Answer", "text": "সামিউল বাসির ময়মনসিংহের একজন সিভিল ইঞ্জিনিয়ারিং শিক্ষার্থী। তিনি Rumdo Institute of Modern Technology-এ পড়াশোনা করছেন।"}}, {"@type": "Question", "name": "Who is Samiul Basir?", "acceptedAnswer": {"@type": "Answer", "text": "Samiul Basir is a civil engineering student from Mymensingh who studies at Rumdo Institute of Modern Technology."}}, {"@type": "Question", "name": "What does Samiul Basir study?", "acceptedAnswer": {"@type": "Answer", "text": "Samiul Basir studies civil engineering at Rumdo Institute of Modern Technology."}}, {"@type": "Question", "name": "Where does Samiul Basir live?", "acceptedAnswer": {"@type": "Answer", "text": "Samiul Basir lives in Mymensingh."}}, {"@type": "Question", "name": "Where did Samiul Basir complete his SSC?", "acceptedAnswer": {"@type": "Answer", "text": "Samiul Basir passed his SSC from Badshaganj Government High School and completed primary school at Gabi Government Primary School."}}, {"@type": "Question", "name": "How can I contact Samiul Basir?", "acceptedAnswer": {"@type": "Answer", "text": "Use the email address and the Facebook, Instagram and GitHub links in the Contact section of this website to reach Samiul Basir."}}]}
 </script>
 </head>
 <body>
+<nav class="navfix" aria-label="Quick navigation"><div class="wrap nf"><a class="nf-brand" href="#top">Samiul Basir</a><div class="nf-links"><a href="#about">About</a><a href="#education">Education</a><a href="#interests">Interests</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div></div></nav>
 <main id="top">
   <div class="hero">
     <div class="top">
@@ -143,16 +169,17 @@ footer a:hover{color:var(--c);text-decoration:underline;text-underline-offset:4p
     </div>
   </div>
 
-  <div class="strip">
-    <div class="wrap"><span>Official website of Samiul Basir</span><span>Civil engineering student, Mymensingh</span></div>
-  </div>
+  <div class="strip"><div class="wrap"><span>Official website of Samiul Basir</span><span>Civil engineering student, Mymensingh</span></div></div>
 
   <section id="about" class="about">
     <div class="wrap">
       <h2>About</h2>
+      <div class="about-grid"><div class="about-text">
       <p class="big">I am <b>Samiul Basir</b> (<span lang="bn">সামিউল বাসির</span>), studying civil engineering at Rumdo Institute of Modern Technology, and I live in Mymensingh. I built this website to share who I am and to make it easy for people to reach me.</p>
       <p class="sub">My education began at Gabi Government Primary School. I then passed my SSC from Badshaganj Government High School, and today I am studying civil engineering, the subject behind the buildings, roads and bridges we use every day.</p>
       <p class="sub">Away from my studies I enjoy football, and I like keeping in touch with people through social media. You will find all my profiles at the bottom of this page.</p>
+      </div>
+      <figure class="about-fig"><img src="about.jpg" width="800" height="1000" alt="Portrait of Samiul Basir" loading="lazy"></figure></div>
     </div>
   </section>
 
@@ -244,6 +271,17 @@ footer a:hover{color:var(--c);text-decoration:underline;text-underline-offset:4p
 </footer>
 <script>
 document.querySelectorAll('.em').forEach(function(e){var a=e.dataset.u+'@'+e.dataset.d;if(e.tagName==='A')e.href='mailto:'+a;if(!e.dataset.t)e.textContent=a;});
+</script>
+<script>
+(function(){
+var nav=document.querySelector('.navfix');
+function onS(){nav.classList.toggle('show',window.scrollY>520)}
+window.addEventListener('scroll',onS,{passive:true});onS();
+if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var els=document.querySelectorAll('section h2,.about-text,.about-fig,.facts .cell,.edu .r,.cols>div,.faq details,.mail,.soc,.f-top');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+els.forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=((i%4)*70)+'ms';io.observe(el)});
+})();
 </script>
 </body>
 </html>
